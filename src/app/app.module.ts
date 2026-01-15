@@ -27,6 +27,7 @@ import { ProdCardComponent } from './shared/component/products/prod-card/prod-ca
 import { ProdDetailsComponent } from './shared/component/products/prod-details/prod-details.component';
 import { ProdFormComponent } from './shared/component/products/prod-form/prod-form.component';
 import {HttpClientModule} from '@angular/common/http'
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 
 @NgModule({
   declarations: [
@@ -59,7 +60,8 @@ import {HttpClientModule} from '@angular/common/http'
     MatIconModule,
     MatSnackBarModule,
     FormsModule,
-    HttpClientModule
+    HttpClientModule,
+    MatProgressSpinnerModule
   ],
   providers: [],
   bootstrap: [AppComponent]

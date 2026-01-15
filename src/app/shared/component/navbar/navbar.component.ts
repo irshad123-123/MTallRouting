@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-navbar',
@@ -8,9 +9,12 @@ import { Router } from '@angular/router';
 })
 export class NavbarComponent implements OnInit {
   isOpen : boolean = false
-  constructor(private _router : Router) { }
-
+  constructor(private _router : Router,
+              private _authService : AuthService
+  ) { }
+  userRole ! : string
   ngOnInit(): void {
+    this.userRole = localStorage.getItem('userRole')!
   }
   onToggle(){
     this.isOpen = ! this.isOpen
@@ -19,6 +23,7 @@ export class NavbarComponent implements OnInit {
   onLogout(){
     this._router.navigate([''])
     localStorage.clear()
+    this._authService.isLogin$.next(false)
   }
 
 }

@@ -5,19 +5,11 @@
                 <form #login="ngForm" (ngSubmit)="onLogin()">
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input class="form-control" id="email"
-                        ngModel
-                        required
-                        name="email"
-                        >
+                        <input class="form-control" id="email" ngModel required name="email">
                     </div>
                     <div class="form-group">
                         <label for="password">Password</label>
-                        <input class="form-control" id="password"
-                        ngModel
-                        required
-                        name="password"
-                        >
+                        <input class="form-control" id="password" ngModel required name="password">
                     </div>
                     <button class="btn-block mb-3" mat-raised-button color="primary">Login</button>
                     <p>Don't have an account ? <a (click)="isAlreadyAccount = true" href="javascript:;">SignUp</a></p>
@@ -28,37 +20,33 @@
                 <form #signUp="ngForm" (ngSubmit)="onSignUp()">
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input class="form-control" id="email"
-                        ngModel
-                        required
-                        name="email"
-                        >
+                        <input class="form-control" id="email" ngModel required name="email">
                     </div>
                     <div class="form-group">
                         <label for="password">Password</label>
-                        <input class="form-control" id="password"
-                        ngModel
-                        required
-                        name="password"
-                        >
+                        <input class="form-control" id="password" ngModel required name="password">
                     </div>
 
                     <div class="form-group">
                         <label for="userRole">userRole</label>
-                        <select class="form-control" id="userRole"
-                        ngModel
-                        required
-                        name="userRole">
-                        <option value="superAdmin">Super Admin</option>
-                        <option value="admin">Admin</option>
-                        <option value="buyer">Buyer</option>
-                    </select>
+                        <select class="form-control" id="userRole" ngModel required name="userRole">
+                            <option value="superAdmin">Super Admin</option>
+                            <option value="admin">Admin</option>
+                            <option value="buyer">Buyer</option>
+                        </select>
                     </div>
-                    
+
                     <button class="btn-block mb-3" mat-raised-button color="primary">SignUp</button>
                     <p>Already have an account ? <a (click)="isAlreadyAccount = false" href="javascript:;">Login</a></p>
                 </form>
             </div>
         </div>
     </div>
+</div>
+
+
+<div class="loader">
+    <mat-spinner 
+*ngIf="loader"
+diameter="50" class="spinner"></mat-spinner>
 </div>

@@ -10,7 +10,8 @@ import { Router } from '@angular/router';
   styleUrls: ['./auth.component.scss']
 })
 export class AuthComponent implements OnInit {
-  isAlreadyAccount : boolean = false
+  isAlreadyAccount : boolean = false;
+  loader : boolean = false
   @ViewChild('login')login ! : NgForm
   @ViewChild('signUp')signUp ! : NgForm
   constructor(private _authService : AuthService,
@@ -24,6 +25,7 @@ export class AuthComponent implements OnInit {
   onLogin(){
     if(this.login.valid){
       let obj = this.login.value
+      this.loader = true
     this._authService.login(obj)
       .subscribe({
         next : res =>{
@@ -31,9 +33,12 @@ export class AuthComponent implements OnInit {
           this._router.navigate(['home'])
           this._authService.setToken(res.token)
           this._authService.setUserRole(res.userRole)
+          this._authService.isLogin$.next(true)
+          this.loader = false
         },
         error : err =>{
           this._snackBar.snackBar(err.error.message)
+          this.loader = false
         }
       })
     }
@@ -41,6 +46,7 @@ export class AuthComponent implements OnInit {
   onSignUp(){
     if(this.signUp.valid){
       let obj = this.signUp.value
+      this.loader = true
     this._authService.signUp(obj)
       .subscribe({
         next : res =>{
@@ -48,9 +54,11 @@ export class AuthComponent implements OnInit {
           this._router.navigate(['home'])
           this._authService.setToken(res.token)
           this._authService.setUserRole(res.userRole)
+          this.loader = false
         },
         error : err =>{
           this._snackBar.snackBar(err.error.message)
+          this.loader = false
         }
       })
     }
