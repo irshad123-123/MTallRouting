@@ -1,0 +1,77 @@
+<div class="card">
+    <div class="card-body">
+        <form #formRef="ngForm" (ngSubmit)="onAdd()">
+            <div class="form-group">
+                <label for="username">User Name</label>
+                <input class="form-control" id="username"
+                required
+                ngModel
+                name="username"
+                >
+                </div>
+
+                  <div class="form-group">
+                <label for="email">Email</label>
+                <input class="form-control" id="email"
+                required
+                ngModel
+                name="email"
+                >
+                </div>
+                  <div class="form-group">
+                <label for="mobile">Contact</label>
+                <input class="form-control" id="mobile"
+                required
+                ngModel
+                name="mobile"
+                >
+                </div>
+                  <div class="form-group">
+                <label for="imageurl">Image Url</label>
+                <input class="form-control" id="imageurl"
+                required
+                ngModel
+                name="imageurl"
+                >
+                </div>
+
+                  <div class="form-group">
+                <label for="isactive">Status</label>
+                <select class="form-control" id="isactive"
+                required
+                ngModel
+                name="isactive"
+                >
+                    <option [value]="true">Active</option>
+                    <option [value]="false">InActive</option>
+            </select>
+            </div>
+             
+             <div class="form-group">
+                <label for="userrole">User Role</label>
+             <select class="form-control" id="userrole"
+                required
+                ngModel
+                name="userrole"
+                >
+                    <option value="Admin">Admin</option>
+                    <option value="User">User</option>
+                    <option value="Manager">Manager</option>
+                    <option value="HR">HR</option>
+            </select>
+                </div>
+
+                  <div class="form-group">
+                <label for="createddate">Date</label>
+                <input class="form-control" id="createddate"
+                required
+                ngModel
+                type="date"
+                name="createddate"
+                >
+                </div>
+            <button *ngIf="!isEditMode" type="submit" class="btn-block" mat-raised-button>Add</button>
+            <button (click)="onUpdate()" *ngIf="isEditMode" type="button" class="btn-block" mat-raised-button>Update</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+<div routerLinkActive="show" class="card" role="button" [routerLink]="[prodObj.id]">
+    <div class="card-body">
+            <div class="row">
+
+            <div class="col-md-6">
+                <img [src]="prodObj.imgUrl">
+
+            </div>
+            <div class="col-md-6">
+                <strong>{{prodObj.name}}</strong>
+                <strong>{{prodObj.details}}</strong><br>
+                <strong>Rating : {{prodObj.rating}}</strong><br>
+                <strong>{{prodObj.price}}</strong><br>
+                <strong>{{prodObj.status}}</strong><br>
+                <strong>Discount : {{prodObj.discount}}</strong>
+            </div>
+        </div>
+    </div>
+</div>

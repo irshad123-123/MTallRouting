@@ -1,0 +1,53 @@
+<div class="card">
+    <div class="card-body">
+        <form #formRef="ngForm" (ngSubmit)="onAdd()">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input class="form-control" id="name"
+                required
+                ngModel
+                name="name"
+                >
+                </div>
+
+                  <div class="form-group">
+                <label for="imgUrl">ImageUrl</label>
+                <input class="form-control" id="imgUrl"
+                required
+                ngModel
+                name="imgUrl"
+                >
+                </div>
+                  <div class="form-group">
+                <label for="price">Price</label>
+                <input class="form-control" id="price"
+                required
+                ngModel
+                name="price"
+                >
+                </div>
+                  <div class="form-group">
+                <label for="details">Details</label>
+                <input class="form-control" id="details"
+                required
+                ngModel
+                name="details"
+                >
+                </div>
+
+                  <div class="form-group">
+                <label for="status">Status</label>
+                <select class="form-control" id="status"
+                required
+                ngModel
+                name="status"
+                >
+                    <option value="Available">Available</option>
+                    <option value="Out of Stock">Out of Stock</option>
+            </select>
+            </div>
+            <button *ngIf="!isEditMode" type="submit" class="btn-block" mat-raised-button>Add</button>
+            <button (click)="onUpdate()" *ngIf="isEditMode" type="button" class="btn-block" mat-raised-button>Update</button>
+        </form>
+    </div>
+</div>

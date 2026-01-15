@@ -1,0 +1,5 @@
+<p>{{getMsg || 'Are you sure, want to remove this user ?'}}</p>
+<div class="button d-flex justify-content-between">
+    <button (click)="onClose(true)" mat-raised-button color="warn">Yes</button>
+    <button (click)="onClose(false)" mat-raised-button color="primary">No</button>
+</div>

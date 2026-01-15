@@ -1,0 +1,21 @@
+<div class="container mt-5">
+    <button class="mb-2" routerLink="/home" mat-raised-button color="primary">Go To Home</button>
+    <div class="row">
+        <div class="col-md-4">
+            <ul class="list-group">
+                <li routerLinkActive="show" [routerLink]="[fair.fairId]" role="button" class="list-group-item mb-3 rounded" *ngFor="let fair of fairArr">
+                    <div class="info">
+                        <strong>{{fair.fairName}}</strong>
+                       <div class="info1">
+                         <p><strong>Date : </strong>{{(fair.startDate)*1000 | date}}</p>
+                        <p><strong>Type : </strong>{{fair.type}}</p>
+                       </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="col-md-8">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,26 @@
+<button [routerLink] = "['/products/addProd']" color="primary" class="mb-2" mat-raised-button>Add Products</button>
+<div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6 pt-0">
+                <img  [src]="prodObj.imgUrl">
+            </div>
+            <div class="col-md-6">
+                <strong>{{prodObj.name}}</strong>
+                <strong>{{prodObj.details}}</strong><br>
+                <strong>Rating : {{prodObj.rating}}</strong><br>
+                <strong>{{prodObj.price}}</strong><br>
+                <strong>{{prodObj.status}}</strong><br>
+                <strong>Discount : {{prodObj.discount}}</strong>
+               <div>
+                 <button [routerLink]= "['/products/edit', prodObj.id]" color="primary" class="mr-2" mat-icon-button>
+                    <mat-icon>edit</mat-icon>
+                </button>
+                <button (click)="onRemove()" color="warn" mat-icon-button>
+                    <mat-icon>delete</mat-icon>
+                </button>
+               </div>
+            </div>
+        </div>
+    </div>
+</div>

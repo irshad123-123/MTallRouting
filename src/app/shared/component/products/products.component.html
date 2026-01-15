@@ -1,0 +1,14 @@
+<div class="container mt-2">
+     <button class="mb-2" routerLink="/home" mat-raised-button>Go To Home</button>
+    <div class="row">
+        <div class="col-md-5 info">
+            <app-prod-card
+            *ngFor="let prod of prodArr"
+            [prodObj]="prod"
+            ></app-prod-card>
+        </div>
+        <div class="col-md-7">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>
